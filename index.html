@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Momoyku Nadiva • Kado Taman Bunga & Boneka Beruang 🧸🌸❤️</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Nunito, Playfair Display & Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Nunito"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    },
+                    colors: {
+                        momoy: {
+                            cream: '#FFF9F5',
+                            peach: '#FFE5D9',
+                            blush: '#FFCAD4',
+                            rose: '#F48FB1',
+                            deepRose: '#E05780',
+                            coral: '#FF758F',
+                            gold: '#F6BD60',
+                            cocoa: '#5C3A2E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Latar pastel cerah, hangat & hidup: Sky Blush -> Soft Peach -> Warm Cream */
+            background: radial-gradient(circle at 20% 15%, #FFF0F5 0%, transparent 45%),
+                        radial-gradient(circle at 85% 20%, #FFF5E4 0%, transparent 48%),
+                        linear-gradient(165deg, #FFE8EE 0%, #FFF4EC 48%, #FFE2EA 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #5C3A2E;
+            user-select: none;
+        }
+
+        /* Aura Cahaya Matahari Pagi yang Lembut */
+        .sunbeam-glow {
+            position: fixed;
+            top: -15vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130vw;
+            height: 55vh;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(255, 214, 224, 0.35) 50%, transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Canvas Taman Bunga Mekar, Kelopak & Sparkles */
+        #garden-particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Kartu Glassmorphism Cerah dengan Multi-Layered Soft Shadows */
+        .cozy-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 22px 48px -12px rgba(224, 87, 128, 0.22),
+                0 8px 20px -6px rgba(92, 58, 46, 0.08),
+                inset 0 2px 6px rgba(255, 255, 255, 0.95);
+        }
+
+        /* Kartu Surat Cinta Berbingkai Ornamen */
+        .love-letter-sheet {
+            background: linear-gradient(180deg, #FFFDFB 0%, #FFF5F7 100%);
+            border: 2px dashed #FFACC7;
+            box-shadow:
+                0 18px 40px -10px rgba(224, 87, 128, 0.24),
+                0 4px 12px rgba(246, 189, 96, 0.18),
+                inset 0 0 24px rgba(255, 202, 212, 0.35);
+        }
+
+        /* Animasi Bernapas & Melayang Organik untuk Boneka Beruang */
+        @keyframes bearBreathe {
+            0%, 100% {
+                transform: translateY(0px) scaleY(1) scaleX(1) rotate(-0.8deg);
+            }
+            50% {
+                transform: translateY(-7px) scaleY(1.028) scaleX(0.985) rotate(0.9deg);
+            }
+        }
+
+        .bear-alive {
+            animation: bearBreathe 3.4s ease-in-out infinite;
+            transform-origin: bottom center;
+            filter: drop-shadow(0 16px 22px rgba(139, 82, 62, 0.24))
+                    drop-shadow(0 4px 8px rgba(224, 87, 128, 0.16));
+        }
+
+        /* Animasi Kedip Mata Beruang */
+        @keyframes bearBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.08); }
+        }
+        .bear-eye-blink {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: bearBlink 4.2s infinite;
+        }
+
+        /* Animasi Goyang Kepala / Tangan Gemas */
+        @keyframes wigglePaw {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .paw-wiggle {
+            transform-origin: center;
+            transform-box: fill-box;
+            animation: wigglePaw 2.4s ease-in-out infinite;
+        }
+
+        /* Animasi Transisi Masuk Antar Intro/Layer */
+        @keyframes stagePopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.93);
+            }
+            70% {
+                opacity: 1;
+                transform: translateY(-3px) scale(1.01);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .stage-enter {
+            animation: stagePopIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Tombol Utama Pastel Coral-Rose Kenyal */
+        .btn-momoy-primary {
+            background: linear-gradient(135deg, #FF758F 0%, #FF4D6D 100%);
+            color: #FFFFFF;
+            box-shadow:
+                0 10px 24px -5px rgba(255, 77, 109, 0.48),
+                0 4px 0 #C9184A,
+                inset 0 2px 3px rgba(255, 255, 255, 0.45);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .btn-momoy-primary:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow:
+                0 14px 28px -4px rgba(255, 77, 109, 0.6),
+                0 5px 0 #C9184A,
+                inset 0 2px 4px rgba(255, 255, 255, 0.55);
+        }
+        .btn-momoy-primary:active {
+            transform: translateY(2px) scale(0.98);
+            box-shadow:
+                0 4px 12px -2px rgba(255, 77, 109, 0.45),
+                0 1px 0 #C9184A;
+        }
+
+        /* Tombol Tidak (Menghindar Lincah) */
+        .btn-momoy-dodge {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF0F3 100%);
+            color: #805B65;
+            border: 2px solid #FFCCD5;
+            box-shadow:
+                0 8px 18px -4px rgba(92, 58, 46, 0.14),
+                0 3px 0 #FFB3C1;
+        }
+
+        /* Animasi Amplop Terbuka di Intro Taman Bunga */
+        @keyframes flapOpen {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(180deg); }
+        }
+        .envelope-flap-open {
+            transform-origin: top center;
+            animation: flapOpen 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes letterRise {
+            0% { transform: translateY(28px) scale(0.9); opacity: 0; }
+            100% { transform: translateY(-16px) scale(1); opacity: 1; }
+        }
+        .letter-rise-up {
+            animation: letterRise 1.1s 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Balon Kata Gemas */
+        .speech-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 2px solid #FFB3C1;
+            box-shadow: 0 10px 25px -6px rgba(224, 87, 128, 0.22);
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 16px;
+            height: 16px;
+            background: #FFFFFF;
+            border-right: 2px solid #FFB3C1;
+            border-bottom: 2px solid #FFB3C1;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen p-4 sm:p-6 relative">
+
+    <!-- Cahaya Ambien Cerah -->
+    <div class="sunbeam-glow"></div>
+
+    <!-- Canvas Taman Bunga Mekar, Kelopak Sakura/Mawar, Emoji & Sparkles -->
+    <canvas id="garden-particle-canvas"></canvas>
+
+    <!-- ==========================================================
+         HEADER MINIMALIS & TOMBOL AUDIO KOTAK MUSIK
+         ========================================================== -->
+    <header class="relative z-20 w-full max-w-xl mx-auto flex items-center justify-between pt-1">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-pink-200 shadow-sm backdrop-blur-md">
+            <span class="text-sm animate-bounce">🌸</span>
+            <span id="top-hint-text" class="text-xs font-bold text-momoy-deepRose">
+                Untuk Momoyku Nadiva ✨
+            </span>
+        </div>
+
+        <button id="btn-audio-toggle" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-pink-200 text-xs font-bold text-momoy-cocoa shadow-sm transition cursor-pointer backdrop-blur-md" title="Nyalakan / Matikan Musik Lembut">
+            <span id="audio-icon">🔇</span>
+            <span id="audio-label">Musik Gemas</span>
+        </button>
+    </header>
+
+    <!-- ==========================================================
+         AREA UTAMA: ALUR INTRO & LAYER INTERAKTIF UNTUK MOMOY NADIVA
+         ========================================================== -->
+    <main class="relative z-20 w-full max-w-md mx-auto my-auto py-3">
+
+        <!-- ==========================================================
+             STAGE 1: INTRO 1 ("Aku gini Momoy, maafin aku ya... 🥺🧸💐")
+             ========================================================== -->
+        <section id="stage-1" class="stage-enter cozy-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+            <span class="absolute top-3 left-4 text-xl opacity-80">🌸</span>
+            <span class="absolute top-3 right-4 text-xl opacity-80">🌼</span>
+
+            <p class="text-xs uppercase tracking-[0.2em] font-extrabold text-momoy-deepRose/80 mb-1">
+                Kado Spesial Untuk Nadiva
+            </p>
+
+            <!-- Boneka Beruang SVG Kustom Memegang Buket Bunga -->
+            <div class="w-48 h-48 sm:w-52 sm:h-52 mx-auto my-1 flex items-center justify-center">
+                <svg viewBox="0 0 260 260" class="w-full h-full bear-alive overflow-visible">
+                    <defs>
+                        <radialGradient id="bearFurMain" cx="42%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#E6B88A"/>
+                            <stop offset="60%" stop-color="#C88D55"/>
+                            <stop offset="100%" stop-color="#9E6234"/>
+                        </radialGradient>
+                        <radialGradient id="bearMuzzle" cx="50%" cy="40%" r="60%">
+                            <stop offset="0%" stop-color="#FFFDF9"/>
+                            <stop offset="100%" stop-color="#F7DFC2"/>
+                        </radialGradient>
+                        <radialGradient id="earInner" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#FFCAD4"/>
+                            <stop offset="100%" stop-color="#F48FB1"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Bayangan Lantai Lembut -->
+                    <ellipse cx="130" cy="242" rx="68" ry="12" fill="rgba(158, 98, 52, 0.22)"/>
+
+                    <!-- Kaki Beruang -->
+                    <ellipse cx="96" cy="224" rx="22" ry="17" fill="url(#bearFurMain)"/>
+                    <ellipse cx="96" cy="225" rx="12" ry="9" fill="#FFCAD4"/>
+                    <ellipse cx="164" cy="224" rx="22" ry="17" fill="url(#bearFurMain)"/>
+                    <ellipse cx="164" cy="225" rx="12" ry="9" fill="#FFCAD4"/>
+
+                    <!-- Badan Beruang Gemuk Lembut -->
+                    <ellipse cx="130" cy="180" rx="52" ry="48" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="184" rx="33" ry="30" fill="url(#bearMuzzle)"/>
+
+                    <!-- Telinga Kiri & Kanan -->
+                    <circle cx="80" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="80" cy="66" r="13" fill="url(#earInner)"/>
+                    <circle cx="180" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="180" cy="66" r="13" fill="url(#earInner)"/>
+
+                    <!-- Kepala Beruang -->
+                    <ellipse cx="130" cy="104" rx="58" ry="50" fill="url(#bearFurMain)"/>
+
+                    <!-- Moncong & Hidung -->
+                    <ellipse cx="130" cy="119" rx="24" ry="18" fill="url(#bearMuzzle)"/>
+                    <ellipse cx="130" cy="112" rx="8" ry="5.5" fill="#5C3A2E"/>
+                    <ellipse cx="128" cy="110.5" rx="2.5" ry="1.5" fill="#FFFFFF" opacity="0.7"/>
+
+                    <!-- Mulut Memohon Lucu -->
+                    <path d="M123 125 Q130 120 137 125" stroke="#5C3A2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+                    <!-- Alis Sedih Memohon -->
+                    <path d="M98 86 Q106 81 114 85" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                    <path d="M162 86 Q154 81 146 85" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+                    <!-- Mata Berkilau Berkaca-kaca -->
+                    <g class="bear-eye-blink">
+                        <circle cx="106" cy="98" r="7.5" fill="#3B231A"/>
+                        <circle cx="103.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+                        <circle cx="108.5" cy="100" r="1.3" fill="#FFFFFF"/>
+
+                        <circle cx="154" cy="98" r="7.5" fill="#3B231A"/>
+                        <circle cx="151.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+                        <circle cx="156.5" cy="100" r="1.3" fill="#FFFFFF"/>
+                    </g>
+
+                    <!-- Pipi Merona Pink -->
+                    <ellipse cx="90" cy="112" rx="10" ry="6" fill="#FF758F" opacity="0.45"/>
+                    <ellipse cx="170" cy="112" rx="10" ry="6" fill="#FF758F" opacity="0.45"/>
+
+                    <!-- Buket Bunga Cantik di Pelukan -->
+                    <g class="paw-wiggle" transform="translate(130, 174)">
+                        <polygon points="-24,-8 24,-8 0,34" fill="#FFE5EC" stroke="#FFB3C1" stroke-width="1.5"/>
+                        <circle cx="0" cy="10" r="4" fill="#FF4D6D"/>
+                        <path d="M0 10 L-9 5 L-7 15 Z" fill="#FF758F"/>
+                        <path d="M0 10 L9 5 L7 15 Z" fill="#FF758F"/>
+                        <circle cx="-14" cy="-14" r="9" fill="#FF758F"/>
+                        <circle cx="-14" cy="-14" r="3.5" fill="#FFE066"/>
+                        <circle cx="14" cy="-14" r="9" fill="#FFB3C1"/>
+                        <circle cx="14" cy="-14" r="3.5" fill="#FFE066"/>
+                        <circle cx="0" cy="-20" r="10" fill="#FF4D6D"/>
+                        <circle cx="0" cy="-20" r="4" fill="#FFF3B0"/>
+                        <circle cx="-7" cy="-8" r="7" fill="#F6BD60"/>
+                        <circle cx="7" cy="-8" r="7" fill="#FFCCD5"/>
+                    </g>
+
+                    <!-- Tangan Kiri & Kanan Memegang Buket -->
+                    <ellipse cx="92" cy="172" rx="16" ry="13" transform="rotate(-25 92 172)" fill="url(#bearFurMain)"/>
+                    <ellipse cx="168" cy="172" rx="16" ry="13" transform="rotate(25 168 172)" fill="url(#bearFurMain)"/>
+                </svg>
+            </div>
+
+            <div class="bg-pink-50/90 border border-pink-200/80 rounded-2xl p-4 mb-5 shadow-inner">
+                <p class="font-bold text-lg sm:text-xl text-momoy-cocoa leading-snug">
+                    "Aku gini Momoy, maafin aku ya... 🥺🧸💐"
+                </p>
+            </div>
+
+            <button id="btn-to-stage-2" class="btn-momoy-primary px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base tracking-wide cursor-pointer inline-flex items-center gap-2">
+                <span>Buka Pesan Selanjutnya</span>
+                <span>🌸</span>
+            </button>
+        </section>
+
+        <!-- ==========================================================
+             STAGE 2: INTRO 2 ("Maaf ya Nadiva, maaf ya Momoy... 🥺👉👈")
+             ========================================================== -->
+        <section id="stage-2" class="hidden stage-enter cozy-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+            <span class="absolute top-3 left-4 text-xl opacity-80">🌷</span>
+            <span class="absolute top-3 right-4 text-xl opacity-80">💌</span>
+
+            <p class="text-xs uppercase tracking-[0.2em] font-extrabold text-momoy-deepRose/80 mb-1">
+                Dari Hati yang Paling Dalam
+            </p>
+
+            <!-- Boneka Beruang Menyodorkan Amplop Surat Cinta -->
+            <div class="w-48 h-48 sm:w-52 sm:h-52 mx-auto my-1 flex items-center justify-center">
+                <svg viewBox="0 0 260 260" class="w-full h-full bear-alive overflow-visible">
+                    <ellipse cx="130" cy="242" rx="68" ry="12" fill="rgba(158, 98, 52, 0.22)"/>
+                    <ellipse cx="96" cy="224" rx="22" ry="17" fill="url(#bearFurMain)"/>
+                    <ellipse cx="96" cy="225" rx="12" ry="9" fill="#FFCAD4"/>
+                    <ellipse cx="164" cy="224" rx="22" ry="17" fill="url(#bearFurMain)"/>
+                    <ellipse cx="164" cy="225" rx="12" ry="9" fill="#FFCAD4"/>
+                    <ellipse cx="130" cy="180" rx="52" ry="48" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="184" rx="33" ry="30" fill="url(#bearMuzzle)"/>
+                    <circle cx="80" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="80" cy="66" r="13" fill="url(#earInner)"/>
+                    <circle cx="180" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="180" cy="66" r="13" fill="url(#earInner)"/>
+
+                    <g transform="rotate(-4 130 104)">
+                        <ellipse cx="130" cy="104" rx="58" ry="50" fill="url(#bearFurMain)"/>
+                        <ellipse cx="130" cy="119" rx="24" ry="18" fill="url(#bearMuzzle)"/>
+                        <ellipse cx="130" cy="112" rx="8" ry="5.5" fill="#5C3A2E"/>
+                        <path d="M123 125 Q130 121 137 125" stroke="#5C3A2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <path d="M97 85 Q106 80 114 85" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <path d="M163 85 Q154 80 146 85" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <g class="bear-eye-blink">
+                            <circle cx="106" cy="98" r="7.5" fill="#3B231A"/>
+                            <circle cx="103.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+                            <circle cx="154" cy="98" r="7.5" fill="#3B231A"/>
+                            <circle cx="151.5" cy="95.5" r="2.8" fill="#FFFFFF"/>
+                        </g>
+                        <ellipse cx="90" cy="112" rx="10" ry="6" fill="#FF758F" opacity="0.5"/>
+                        <ellipse cx="170" cy="112" rx="10" ry="6" fill="#FF758F" opacity="0.5"/>
+                    </g>
+
+                    <!-- Amplop Surat Cinta di Tangan Beruang -->
+                    <g class="paw-wiggle" transform="translate(130, 178)">
+                        <rect x="-32" y="-20" width="64" height="42" rx="8" fill="#FFFDF9" stroke="#FF8FA3" stroke-width="2.2"/>
+                        <path d="M-30 -18 L0 4 L30 -18" fill="none" stroke="#FF8FA3" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M0 10 C-6 4, -12 0, -12 -4 C-12 -8, -8 -10, -4 -8 C-1 -7, 0 -4, 0 -4 C0 -4, 1 -7, 4 -8 C8 -10, 12 -8, 12 -4 C12 0, 6 4, 0 10 Z" fill="#FF4D6D"/>
+                    </g>
+
+                    <ellipse cx="93" cy="176" rx="15" ry="12" fill="url(#bearFurMain)"/>
+                    <ellipse cx="167" cy="176" rx="15" ry="12" fill="url(#bearFurMain)"/>
+                </svg>
+            </div>
+
+            <div class="bg-pink-50/90 border border-pink-200/80 rounded-2xl p-4 mb-5 shadow-inner">
+                <p class="font-bold text-lg sm:text-xl text-momoy-cocoa leading-snug">
+                    "Maaf ya Nadiva, maaf ya Momoy... 🥺👉👈"
+                </p>
+            </div>
+
+            <button id="btn-to-stage-3" class="btn-momoy-primary px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base tracking-wide cursor-pointer inline-flex items-center gap-2">
+                <span>Lanjut Baca Ya Sayang</span>
+                <span>💌</span>
+            </button>
+        </section>
+
+        <!-- ==========================================================
+             STAGE 3: PERTANYAAN ("Momoy maafin aku ya? 🥺🙏")
+             ========================================================== -->
+        <section id="stage-3" class="hidden stage-enter cozy-card rounded-[2rem] p-6 sm:p-8 text-center relative">
+            <div class="speech-bubble inline-block px-5 py-2.5 rounded-2xl mb-3">
+                <p class="font-extrabold text-base sm:text-lg text-momoy-deepRose">
+                    "Momoy maafin aku ya? 🥺🙏"
+                </p>
+            </div>
+
+            <div class="w-40 h-40 sm:w-44 sm:h-44 mx-auto my-1 flex items-center justify-center">
+                <svg viewBox="0 0 260 260" class="w-full h-full bear-alive overflow-visible">
+                    <ellipse cx="130" cy="242" rx="64" ry="11" fill="rgba(158, 98, 52, 0.2)"/>
+                    <ellipse cx="96" cy="224" rx="21" ry="16" fill="url(#bearFurMain)"/>
+                    <ellipse cx="164" cy="224" rx="21" ry="16" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="180" rx="50" ry="46" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="184" rx="31" ry="28" fill="url(#bearMuzzle)"/>
+                    <circle cx="80" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="80" cy="66" r="13" fill="url(#earInner)"/>
+                    <circle cx="180" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="180" cy="66" r="13" fill="url(#earInner)"/>
+                    <ellipse cx="130" cy="104" rx="58" ry="50" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="119" rx="24" ry="18" fill="url(#bearMuzzle)"/>
+                    <ellipse cx="130" cy="112" rx="8" ry="5.5" fill="#5C3A2E"/>
+                    <path d="M124 125 Q130 129 136 125" stroke="#5C3A2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+                    <g class="bear-eye-blink">
+                        <circle cx="105" cy="97" r="9" fill="#3B231A"/>
+                        <circle cx="102" cy="94" r="3.5" fill="#FFFFFF"/>
+                        <circle cx="108" cy="100" r="1.6" fill="#FFFFFF"/>
+                        <circle cx="155" cy="97" r="9" fill="#3B231A"/>
+                        <circle cx="152" cy="94" r="3.5" fill="#FFFFFF"/>
+                        <circle cx="158" cy="100" r="1.6" fill="#FFFFFF"/>
+                    </g>
+
+                    <ellipse cx="89" cy="112" rx="11" ry="6.5" fill="#FF758F" opacity="0.55"/>
+                    <ellipse cx="171" cy="112" rx="11" ry="6.5" fill="#FF758F" opacity="0.55"/>
+                    <ellipse cx="114" cy="175" rx="15" ry="12" transform="rotate(20 114 175)" fill="url(#bearFurMain)"/>
+                    <ellipse cx="146" cy="175" rx="15" ry="12" transform="rotate(-20 146 175)" fill="url(#bearFurMain)"/>
+                </svg>
+            </div>
+
+            <div class="min-h-[2.8rem] flex items-center justify-center mb-4">
+                <p id="dodge-plea-text" class="text-xs sm:text-sm font-bold text-momoy-cocoa/85 bg-amber-50 border border-amber-200 px-4 py-1.5 rounded-full">
+                    "Klik jawabanmu di bawah ya Momoy cantik 🌸"
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 min-h-[84px] relative">
+                <button id="btn-yes" class="btn-momoy-primary z-30 px-7 py-3.5 rounded-full font-extrabold text-base sm:text-lg cursor-pointer">
+                    Iya, dimaafin ❤️
+                </button>
+
+                <button id="btn-no" class="btn-momoy-dodge z-20 px-6 py-3.5 rounded-full font-bold text-sm sm:text-base cursor-pointer transition-all duration-200">
+                    Tidak 😤
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             STAGE 4: SETELAH DIPILIH "IYA" ("Makasih ya udah dimaafin 😭❤️🥹")
+             ========================================================== -->
+        <section id="stage-4" class="hidden stage-enter cozy-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-pink-100 text-momoy-deepRose text-xs font-extrabold mb-2">
+                <span>🥹</span>
+                <span>Yeay! Momoy Baik Banget</span>
+                <span>💖</span>
+            </div>
+
+            <div class="w-48 h-48 sm:w-52 sm:h-52 mx-auto my-1 flex items-center justify-center">
+                <svg viewBox="0 0 260 260" class="w-full h-full bear-alive overflow-visible">
+                    <ellipse cx="130" cy="242" rx="68" ry="12" fill="rgba(158, 98, 52, 0.22)"/>
+                    <ellipse cx="96" cy="224" rx="22" ry="17" fill="url(#bearFurMain)"/>
+                    <ellipse cx="164" cy="224" rx="22" ry="17" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="180" rx="52" ry="48" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="184" rx="33" ry="30" fill="url(#bearMuzzle)"/>
+                    <circle cx="80" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="80" cy="66" r="13" fill="url(#earInner)"/>
+                    <circle cx="180" cy="66" r="23" fill="url(#bearFurMain)"/>
+                    <circle cx="180" cy="66" r="13" fill="url(#earInner)"/>
+                    <ellipse cx="130" cy="104" rx="58" ry="50" fill="url(#bearFurMain)"/>
+                    <ellipse cx="130" cy="119" rx="24" ry="18" fill="url(#bearMuzzle)"/>
+                    <ellipse cx="130" cy="112" rx="8" ry="5.5" fill="#5C3A2E"/>
+                    <path d="M120 122 Q130 134 140 122" stroke="#5C3A2E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+                    <path d="M97 98 Q106 88 115 98" stroke="#3B231A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    <path d="M145 98 Q154 88 163 98" stroke="#3B231A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+                    <path d="M95 103 C91 110, 91 116, 95 116 C99 116, 99 110, 95 103 Z" fill="#72EFDD"/>
+                    <path d="M165 103 C161 110, 161 116, 165 116 C169 116, 169 110, 165 103 Z" fill="#72EFDD"/>
+
+                    <ellipse cx="89" cy="112" rx="11" ry="6.5" fill="#FF758F" opacity="0.6"/>
+                    <ellipse cx="171" cy="112" rx="11" ry="6.5" fill="#FF758F" opacity="0.6"/>
+
+                    <ellipse cx="78" cy="154" rx="15" ry="12" transform="rotate(-42 78 154)" fill="url(#bearFurMain)"/>
+                    <ellipse cx="182" cy="154" rx="15" ry="12" transform="rotate(42 182 154)" fill="url(#bearFurMain)"/>
+
+                    <path d="M130 42 C122 33, 112 28, 112 21 C112 15, 117 12, 122 14 C126 16, 130 20, 130 20 C130 20, 134 16, 138 14 C143 12, 148 15, 148 21 C148 28, 138 33, 130 42 Z" fill="#FF4D6D" class="animate-bounce"/>
+                </svg>
+            </div>
+
+            <div class="bg-pink-50/95 border border-pink-200 rounded-2xl p-4 mb-5 shadow-inner">
+                <p class="font-extrabold text-xl sm:text-2xl text-momoy-deepRose leading-snug">
+                    "Makasih ya udah dimaafin 😭❤️🥹"
+                </p>
+            </div>
+
+            <button id="btn-to-stage-5" class="btn-momoy-primary px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base tracking-wide cursor-pointer inline-flex items-center gap-2">
+                <span>Buka Taman Bunga & Suratmu</span>
+                <span>🌺✉️</span>
+            </button>
+        </section>
+
+        <!-- ==========================================================
+             STAGE 5: INTRO TAMAN BUNGA BERTEBARAN & AMPLOP TERBUKA
+             ========================================================== -->
+        <section id="stage-5" class="hidden stage-enter cozy-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+            <p class="text-xs uppercase tracking-[0.22em] font-extrabold text-momoy-deepRose mb-2">
+                Taman Bunga Mekar Untuk Momoy 🌸✨
+            </p>
+
+            <h2 class="font-script text-4xl sm:text-5xl text-momoy-deepRose mb-4">
+                Bunga-bunga Bermekaran...
+            </h2>
+
+            <div class="relative w-56 h-44 mx-auto my-3 flex items-center justify-center">
+                <svg viewBox="0 0 240 190" class="w-full h-full overflow-visible drop-shadow-xl">
+                    <rect x="25" y="55" width="190" height="115" rx="14" fill="#FFB3C1"/>
+                    <g class="letter-rise-up">
+                        <rect x="40" y="32" width="160" height="105" rx="10" fill="#FFFDF9" stroke="#FFCCD5" stroke-width="2"/>
+                        <text x="120" y="64" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#E05780">Untuk Momoyku Nadiva ❤️</text>
+                        <line x1="62" y1="78" x2="178" y2="78" stroke="#FFCCD5" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="72" y1="92" x2="168" y2="92" stroke="#FFE5EC" stroke-width="2.5" stroke-linecap="round"/>
+                    </g>
+                    <polygon points="25,55 120,122 25,170" fill="#FF8FA3"/>
+                    <polygon points="215,55 120,122 215,170" fill="#FF758F"/>
+                    <polygon points="25,170 120,112 215,170" fill="#FFCCD5"/>
+                    <polygon points="25,55 120,115 215,55" fill="#FF4D6D" class="envelope-flap-open"/>
+                </svg>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-momoy-cocoa/90 mb-5 leading-relaxed">
+                Lihat bunga-bunga cantik bermekaran di sekitarmu... ada surat spesial di dalam amplop ini buat kamu sayang 🌸🌷🌹
+            </p>
+
+            <button id="btn-to-stage-6" class="btn-momoy-primary px-8 py-3.5 rounded-full font-extrabold text-sm sm:text-base tracking-wide cursor-pointer inline-flex items-center gap-2">
+                <span>Baca Isi Surat Cinta</span>
+                <span>💖📖</span>
+            </button>
+        </section>
+
+        <!-- ==========================================================
+             STAGE 6: SURAT & PESAN AKHIR PENUH CINTA UNTUK MOMOY NADIVA
+             ========================================================== -->
+        <section id="stage-6" class="hidden stage-enter cozy-card rounded-[2rem] p-5 sm:p-7 text-center relative overflow-hidden">
+            <div class="flex flex-col items-center mb-3">
+                <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center">
+                    <svg viewBox="0 0 260 260" class="w-full h-full bear-alive overflow-visible">
+                        <ellipse cx="130" cy="242" rx="64" ry="11" fill="rgba(158, 98, 52, 0.2)"/>
+                        <ellipse cx="96" cy="224" rx="21" ry="16" fill="url(#bearFurMain)"/>
+                        <ellipse cx="164" cy="224" rx="21" ry="16" fill="url(#bearFurMain)"/>
+                        <ellipse cx="130" cy="180" rx="50" ry="46" fill="url(#bearFurMain)"/>
+                        <circle cx="80" cy="66" r="23" fill="url(#bearFurMain)"/>
+                        <circle cx="80" cy="66" r="13" fill="url(#earInner)"/>
+                        <circle cx="180" cy="66" r="23" fill="url(#bearFurMain)"/>
+                        <circle cx="180" cy="66" r="13" fill="url(#earInner)"/>
+                        <ellipse cx="130" cy="104" rx="58" ry="50" fill="url(#bearFurMain)"/>
+                        <ellipse cx="130" cy="119" rx="24" ry="18" fill="url(#bearMuzzle)"/>
+                        <ellipse cx="130" cy="112" rx="8" ry="5.5" fill="#5C3A2E"/>
+                        <path d="M121 122 Q130 132 139 122" stroke="#5C3A2E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <path d="M97 97 Q106 88 115 97" stroke="#3B231A" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <path d="M145 97 Q154 88 163 97" stroke="#3B231A" stroke-width="3" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="89" cy="112" rx="11" ry="6.5" fill="#FF758F" opacity="0.6"/>
+                        <ellipse cx="171" cy="112" rx="11" ry="6.5" fill="#FF758F" opacity="0.6"/>
+
+                        <path d="M130 214 C105 190, 82 174, 82 154 C82 138, 95 128, 110 133 C121 137, 130 148, 130 148 C130 148, 139 137, 150 133 C165 128, 178 138, 178 154 C178 174, 155 190, 130 214 Z" fill="#FF4D6D"/>
+                        <path d="M104 144 C100 144, 96 148, 96 153" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.65" fill="none"/>
+
+                        <ellipse cx="90" cy="172" rx="16" ry="13" transform="rotate(-15 90 172)" fill="url(#bearFurMain)"/>
+                        <ellipse cx="170" cy="172" rx="16" ry="13" transform="rotate(15 170 172)" fill="url(#bearFurMain)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="love-letter-sheet rounded-3xl p-5 sm:p-6 mb-5 text-center relative">
+                <div class="flex items-center justify-center gap-2 text-lg mb-2">
+                    <span>🌸</span><span>💌</span><span>🌹</span>
+                </div>
+
+                <p class="font-bold text-base sm:text-lg text-momoy-cocoa leading-relaxed mb-4">
+                    "Maaf ya Momoy waktu tadi siang aku tinggalin kamu padahal kamu lagi ngambek. Maaf ya cantikku, sayangku, cintaku. 🥺❤️🌸"
+                </p>
+
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-pink-300 to-transparent mx-auto my-3"></div>
+
+                <p class="font-extrabold text-lg sm:text-xl text-momoy-deepRose leading-snug mb-3">
+                    "Sayangku, sayangku, cintaku, cintaku 💕💖💗💓💞"
+                </p>
+
+                <div class="inline-block bg-gradient-to-r from-pink-100 via-rose-100 to-amber-100 border border-pink-300 px-5 py-2.5 rounded-2xl shadow-sm">
+                    <p class="font-extrabold text-xl sm:text-2xl text-momoy-coral">
+                        "Aku sayang kamu ❤️🧸🌹✨"
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <button id="btn-shower-love" class="btn-momoy-primary w-full sm:w-auto px-6 py-3 rounded-full font-extrabold text-xs sm:text-sm cursor-pointer inline-flex items-center justify-center gap-2">
+                    <span>Tabur Cinta & Bunga Lagi</span>
+                    <span>🌸💖</span>
+                </button>
+
+                <button id="btn-copy-reply" class="w-full sm:w-auto px-5 py-3 rounded-full bg-white hover:bg-pink-50 border-2 border-pink-200 text-momoy-cocoa font-bold text-xs sm:text-sm transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-sm">
+                    <span id="copy-label">Salin Pesan Balasan</span>
+                    <span>📋</span>
+                </button>
+            </div>
+
+            <p id="copy-toast" class="mt-2.5 text-xs font-bold text-momoy-deepRose opacity-0 transition-opacity duration-300">
+                ✨ Pesan balasan tersalin! Tinggal kirim ke WhatsApp ya sayang ❤️
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="relative z-20 text-center text-[11px] font-bold text-momoy-cocoa/60 pb-1">
+        Sentuh layar di mana saja untuk menumbuhkan bunga & cinta untuk Momoy Nadiva 🌸🧸❤️
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let audioCtx = null;
+            let isMusicPlaying = false;
+            let musicInterval = null;
+            let noteIndex = 0;
+
+            const btnAudioToggle = document.getElementById('btn-audio-toggle');
+            const audioIcon = document.getElementById('audio-icon');
+            const audioLabel = document.getElementById('audio-label');
+
+            const sweetMelody = [
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 698.46, 880.00, 698.46,
+                523.25, 659.25, 783.99, 1046.50,
+                880.00, 783.99, 659.25, 587.33
+            ];
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playSoftChime(freq, volume = 0.065, duration = 1.6) {
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            }
+
+            function playCutePop() {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            }
+
+            function startMusic() {
+                initAudio();
+                if (isMusicPlaying) return;
+                isMusicPlaying = true;
+                audioIcon.textContent = '🎵';
+                audioLabel.textContent = 'Musik Nyala';
+
+                playSoftChime(sweetMelody[noteIndex % sweetMelody.length]);
+                noteIndex++;
+
+                musicInterval = setInterval(() => {
+                    if (isMusicPlaying) {
+                        playSoftChime(sweetMelody[noteIndex % sweetMelody.length]);
+                        noteIndex++;
+                    }
+                }, 850);
+            }
+
+            function stopMusic() {
+                isMusicPlaying = false;
+                clearInterval(musicInterval);
+                audioIcon.textContent = '🔇';
+                audioLabel.textContent = 'Musik Gemas';
+            }
+
+            btnAudioToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isMusicPlaying) {
+                    stopMusic();
+                } else {
+                    startMusic();
+                }
+            });
+
+            const canvas = document.getElementById('garden-particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H;
+
+            function resizeCanvas() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const petals = [];
+            const sparkles = [];
+            const clickBlooms = [];
+            const floatingEmojis = [];
+            const groundFlowers = [];
+
+            const initialPetalCount = window.innerWidth < 640 ? 28 : 46;
+            const petalPalette = [
+                'rgba(255, 143, 163, 0.72)',
+                'rgba(255, 179, 193, 0.78)',
+                'rgba(255, 117, 143, 0.62)',
+                'rgba(255, 214, 224, 0.85)',
+                'rgba(246, 189, 96, 0.55)'
+            ];
+
+            for (let i = 0; i < initialPetalCount; i++) {
+                petals.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    size: Math.random() * 7 + 5,
+                    speedY: Math.random() * 1.1 + 0.45,
+                    speedX: (Math.random() - 0.5) * 0.7,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.035,
+                    sway: Math.random() * Math.PI * 2,
+                    color: petalPalette[i % petalPalette.length]
+                });
+            }
+
+            const sparkleCount = window.innerWidth < 640 ? 22 : 36;
+            for (let i = 0; i < sparkleCount; i++) {
+                sparkles.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    size: Math.random() * 3.5 + 1.8,
+                    speedY: -Math.random() * 0.45 - 0.15,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            const flowerPalettes = [
+                { type: 'sakura', c1: '#FF8FA3', c2: '#FFB3C1', core: '#FFE066' },
+                { type: 'rose', c1: '#FF4D6D', c2: '#FF758F', core: '#FFF3B0' },
+                { type: 'tulip', c1: '#FF7096', c2: '#FF99AC', core: '#F6BD60' },
+                { type: 'daisy', c1: '#FFFFFF', c2: '#FFF0F3', core: '#F6BD60' },
+                { type: 'peachRose', c1: '#FF9E7D', c2: '#FFC4B2', core: '#FFE066' }
+            ];
+
+            function drawVectorFlower(x, y, scale, rotation, palette, alpha = 1) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.scale(scale, scale);
+                ctx.globalAlpha = alpha;
+
+                ctx.shadowColor = 'rgba(224, 87, 128, 0.28)';
+                ctx.shadowBlur = 10;
+                ctx.shadowOffsetY = 4;
+
+                if (palette.type === 'sakura') {
+                    for (let i = 0; i < 5; i++) {
+                        ctx.save();
+                        ctx.rotate((Math.PI * 2 * i) / 5);
+                        ctx.fillStyle = palette.c1;
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.bezierCurveTo(-10, -12, -12, -26, -3, -30);
+                        ctx.lineTo(0, -24);
+                        ctx.lineTo(3, -30);
+                        ctx.bezierCurveTo(12, -26, 10, -12, 0, 0);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                } else if (palette.type === 'daisy') {
+                    for (let i = 0; i < 10; i++) {
+                        ctx.save();
+                        ctx.rotate((Math.PI * 2 * i) / 10);
+                        ctx.fillStyle = palette.c1;
+                        ctx.beginPath();
+                        ctx.ellipse(0, -17, 4.5, 13, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                } else if (palette.type === 'tulip') {
+                    ctx.fillStyle = palette.c1;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 8);
+                    ctx.bezierCurveTo(-22, 2, -20, -24, -8, -28);
+                    ctx.lineTo(0, -18);
+                    ctx.lineTo(8, -28);
+                    ctx.bezierCurveTo(20, -24, 22, 2, 0, 8);
+                    ctx.fill();
+
+                    ctx.fillStyle = palette.c2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 8);
+                    ctx.bezierCurveTo(-12, -4, -10, -26, 0, -32);
+                    ctx.bezierCurveTo(10, -26, 12, -4, 0, 8);
+                    ctx.fill();
+                } else {
+                    for (let i = 0; i < 6; i++) {
+                        ctx.save();
+                        ctx.rotate((Math.PI * 2 * i) / 6);
+                        ctx.fillStyle = palette.c1;
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.bezierCurveTo(-11, -12, -10, -26, 0, -30);
+                        ctx.bezierCurveTo(10, -26, 11, -12, 0, 0);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                    for (let i = 0; i < 5; i++) {
+                        ctx.save();
+                        ctx.rotate((Math.PI * 2 * i) / 5 + 0.3);
+                        ctx.fillStyle = palette.c2;
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.bezierCurveTo(-8, -8, -7, -18, 0, -21);
+                        ctx.bezierCurveTo(7, -18, 8, -8, 0, 0);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = palette.core;
+                ctx.beginPath();
+                ctx.arc(0, 0, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function spawnBloomAt(x, y) {
+                const palette = flowerPalettes[Math.floor(Math.random() * flowerPalettes.length)];
+                clickBlooms.push({
+                    x,
+                    y,
+                    scale: 0.05,
+                    targetScale: Math.random() * 0.45 + 0.65,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.015,
+                    life: 0,
+                    maxLife: 160,
+                    alpha: 1,
+                    palette
+                });
+            }
+
+            function showerEmojis(emojiList, count = 24) {
+                for (let i = 0; i < count; i++) {
+                    floatingEmojis.push({
+                        emoji: emojiList[i % emojiList.length],
+                        x: Math.random() * W,
+                        y: -25 - Math.random() * 140,
+                        size: Math.random() * 14 + 20,
+                        speedY: Math.random() * 2.2 + 1.4,
+                        speedX: (Math.random() - 0.5) * 1.4,
+                        rotation: (Math.random() - 0.5) * 0.4,
+                        rotSpeed: (Math.random() - 0.5) * 0.025,
+                        life: 0,
+                        maxLife: 240
+                    });
+                }
+            }
+
+            let gardenGrown = false;
+            function growFullFlowerGarden() {
+                if (gardenGrown) return;
+                gardenGrown = true;
+
+                const count = window.innerWidth < 640 ? 28 : 48;
+                for (let i = 0; i < count; i++) {
+                    const palette = flowerPalettes[i % flowerPalettes.length];
+                    groundFlowers.push({
+                        x: (W / count) * i + (Math.random() * 20 - 10),
+                        targetHeight: Math.random() * (H * 0.28) + 55,
+                        currentHeight: 0,
+                        growSpeed: Math.random() * 2.2 + 1.6,
+                        bloomScale: 0,
+                        maxBloom: Math.random() * 0.48 + 0.62,
+                        swayPhase: Math.random() * Math.PI * 2,
+                        curve: (Math.random() - 0.5) * 30,
+                        palette
+                    });
+                }
+
+                for (let i = 0; i < 35; i++) {
+                    petals.push({
+                        x: Math.random() * W,
+                        y: Math.random() * H,
+                        size: Math.random() * 8 + 5,
+                        speedY: Math.random() * 1.3 + 0.5,
+                        speedX: (Math.random() - 0.5) * 1.1,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.04,
+                        sway: Math.random() * Math.PI * 2,
+                        color: petalPalette[i % petalPalette.length]
+                    });
+                }
+            }
+
+            let tick = 0;
+            function animateCanvas() {
+                tick++;
+                ctx.clearRect(0, 0, W, H);
+
+                sparkles.forEach(s => {
+                    s.y += s.speedY;
+                    if (s.y < -10) {
+                        s.y = H + 10;
+                        s.x = Math.random() * W;
+                    }
+                    const glow = 0.35 + Math.abs(Math.sin(tick * 0.04 + s.phase)) * 0.65;
+                    ctx.save();
+                    ctx.translate(s.x, s.y);
+                    ctx.fillStyle = `rgba(255, 224, 102, ${glow})`;
+                    ctx.beginPath();
+                    const r = s.size * (0.8 + glow * 0.5);
+                    ctx.moveTo(0, -r * 1.8);
+                    ctx.quadraticCurveTo(0, 0, r * 1.8, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, r * 1.8);
+                    ctx.quadraticCurveTo(0, 0, -r * 1.8, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, -r * 1.8);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                groundFlowers.forEach(gf => {
+                    if (gf.currentHeight < gf.targetHeight) {
+                        gf.currentHeight += gf.growSpeed;
+                    } else if (gf.bloomScale < gf.maxBloom) {
+                        gf.bloomScale += 0.03;
+                    }
+
+                    const sway = Math.sin(tick * 0.026 + gf.swayPhase) * 8;
+                    const tipX = gf.x + sway;
+                    const tipY = H - gf.currentHeight;
+                    const ctrlX = gf.x + gf.curve + sway * 0.4;
+                    const ctrlY = H - gf.currentHeight * 0.5;
+
+                    ctx.strokeStyle = '#74C69D';
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(gf.x, H);
+                    ctx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+                    ctx.stroke();
+
+                    if (gf.currentHeight > 38) {
+                        ctx.fillStyle = '#52B788';
+                        ctx.beginPath();
+                        ctx.ellipse(ctrlX + 6, ctrlY, 8, 4, -0.35, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    if (gf.bloomScale > 0.01) {
+                        drawVectorFlower(tipX, tipY, gf.bloomScale, sway * 0.04, gf.palette, 0.98);
+                    }
+                });
+
+                for (let i = clickBlooms.length - 1; i >= 0; i--) {
+                    const b = clickBlooms[i];
+                    b.life++;
+                    b.rotation += b.rotSpeed;
+                    if (b.scale < b.targetScale) {
+                        b.scale += (b.targetScale - b.scale) * 0.12;
+                    }
+                    if (b.life > b.maxLife - 45) {
+                        b.alpha = Math.max(0, (b.maxLife - b.life) / 45);
+                    }
+                    if (b.life >= b.maxLife) {
+                        clickBlooms.splice(i, 1);
+                        continue;
+                    }
+                    drawVectorFlower(b.x, b.y, b.scale, b.rotation, b.palette, b.alpha);
+                }
+
+                petals.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.y * 0.016 + p.sway) * 0.55;
+                    p.rotation += p.rotSpeed;
+
+                    if (p.y > H + 20) {
+                        p.y = -20;
+                        p.x = Math.random() * W;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.size);
+                    ctx.bezierCurveTo(p.size, -p.size, p.size, p.size * 0.6, 0, p.size);
+                    ctx.bezierCurveTo(-p.size, p.size * 0.6, -p.size, -p.size, 0, -p.size);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                for (let i = floatingEmojis.length - 1; i >= 0; i--) {
+                    const e = floatingEmojis[i];
+                    e.life++;
+                    e.y += e.speedY;
+                    e.x += e.speedX + Math.sin(e.life * 0.05) * 0.5;
+                    e.rotation += e.rotSpeed;
+
+                    if (e.life >= e.maxLife || e.y > H + 40) {
+                        floatingEmojis.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.translate(e.x, e.y);
+                    ctx.rotate(e.rotation);
+                    ctx.font = `${e.size}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(e.emoji, 0, 0);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animateCanvas);
+            }
+            animateCanvas();
+
+            document.addEventListener('pointerdown', (e) => {
+                if (e.target.id !== 'btn-no') {
+                    spawnBloomAt(e.clientX, e.clientY);
+                }
+            });
+
+            function showStage(stageNum) {
+                for (let i = 1; i <= 6; i++) {
+                    const el = document.getElementById(`stage-${i}`);
+                    if (i === stageNum) {
+                        el.classList.remove('hidden');
+                        el.classList.remove('stage-enter');
+                        void el.offsetWidth;
+                        el.classList.add('stage-enter');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            }
+
+            document.getElementById('btn-to-stage-2').addEventListener('click', (e) => {
+                playCutePop();
+                startMusic();
+                spawnBloomAt(e.clientX || W / 2, e.clientY || H / 2);
+                showStage(2);
+            });
+
+            document.getElementById('btn-to-stage-3').addEventListener('click', (e) => {
+                playCutePop();
+                spawnBloomAt(e.clientX || W / 2, e.clientY || H / 2);
+                showStage(3);
+            });
+
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const dodgePleaText = document.getElementById('dodge-plea-text');
+
+            const momoyPleas = [
+                '"Eits nggak kena! Pencet Iya dong Momoy cantik 🥺🌸"',
+                '"Beruangnya sedih kalau dipencet Tidak 😢🧸"',
+                '"Tombol Tidak-nya kabur ke kanan kiri tuh! 😝💕"',
+                '"Janji tadi siang terakhir kali ninggalin kamu 🥺🙏"',
+                '"Masa tega sama beruang lucumu ini Momoy? 🥹💐"',
+                '"Tombol Iya-nya udah gede banget nungguin kamu ❤️"'
+            ];
+
+            let dodgeCount = 0;
+            let yesScale = 1;
+
+            function moveNoButtonAway(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+
+                playCutePop();
+                dodgeCount++;
+
+                dodgePleaText.textContent = momoyPleas[(dodgeCount - 1) % momoyPleas.length];
+
+                yesScale = Math.min(1.55, 1 + dodgeCount * 0.08);
+                btnYes.style.transform = `scale(${yesScale})`;
+
+                if (btnNo.parentElement !== document.body) {
+                    document.body.appendChild(btnNo);
+                    btnNo.style.position = 'fixed';
+                    btnNo.style.zIndex = '50';
+                }
+
+                const rect = btnNo.getBoundingClientRect();
+                const btnW = rect.width || 110;
+                const btnH = rect.height || 46;
+                const margin = 20;
+
+                const maxX = Math.max(margin, window.innerWidth - btnW - margin);
+                const maxY = Math.max(margin, window.innerHeight - btnH - margin);
+                const yesRect = btnYes.getBoundingClientRect();
+
+                let nextX, nextY;
+                let attempts = 0;
+                do {
+                    nextX = margin + Math.random() * (maxX - margin);
+                    nextY = margin + Math.random() * (maxY - margin);
+                    attempts++;
+                } while (
+                    attempts < 25 &&
+                    Math.abs(nextX - yesRect.left) < 130 &&
+                    Math.abs(nextY - yesRect.top) < 90
+                );
+
+                const shrink = Math.max(0.75, 1 - dodgeCount * 0.03);
+                btnNo.style.transition = 'left 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.25s ease';
+                btnNo.style.left = `${nextX}px`;
+                btnNo.style.top = `${nextY}px`;
+                btnNo.style.transform = `scale(${shrink}) rotate(${(Math.random() - 0.5) * 18}deg)`;
+            }
+
+            btnNo.addEventListener('pointerdown', moveNoButtonAway);
+            btnNo.addEventListener('mouseover', () => {
+                if (window.matchMedia('(hover: hover)').matches) {
+                    moveNoButtonAway();
+                }
+            });
+
+            btnYes.addEventListener('click', (e) => {
+                playCutePop();
+                if (btnNo) btnNo.style.display = 'none';
+
+                showerEmojis(['😭', '❤️', '🥹', '💖', '🌸', '✨'], 32);
+
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        spawnBloomAt(
+                            W * 0.15 + Math.random() * (W * 0.7),
+                            H * 0.15 + Math.random() * (H * 0.65)
+                        );
+                    }, i * 90);
+                }
+
+                showStage(4);
+            });
+
+            document.getElementById('btn-to-stage-5').addEventListener('click', () => {
+                playCutePop();
+                growFullFlowerGarden();
+                showerEmojis(['🌸', '🌷', '🌹', '💐', '✨', '💖'], 28);
+                showStage(5);
+            });
+
+            document.getElementById('btn-to-stage-6').addEventListener('click', () => {
+                playCutePop();
+                showerEmojis(['❤️', '💕', '💖', '💗', '💓', '💞', '🌸', '🌹'], 36);
+                showStage(6);
+            });
+
+            document.getElementById('btn-shower-love').addEventListener('click', () => {
+                playCutePop();
+                showerEmojis(['❤️', '💕', '💖', '💗', '💓', '💞', '🌸', '🌹', '🧸'], 34);
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        spawnBloomAt(
+                            W * 0.1 + Math.random() * (W * 0.8),
+                            H * 0.12 + Math.random() * (H * 0.72)
+                        );
+                    }, i * 70);
+                }
+            });
+
+            const btnCopyReply = document.getElementById('btn-copy-reply');
+            const copyLabel = document.getElementById('copy-label');
+            const copyToast = document.getElementById('copy-toast');
+
+            btnCopyReply.addEventListener('click', () => {
+                playCutePop();
+                const replyMessage = "Iya sayang, Momoy udah maafin kamu kok ❤️🧸🌸 Aku juga sayang kamu!";
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = replyMessage;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    copyLabel.textContent = "Tersalin! ❤️";
+                    copyToast.classList.remove('opacity-0');
+                    setTimeout(() => {
+                        copyLabel.textContent = "Salin Pesan Balasan";
+                        copyToast.classList.add('opacity-0');
+                    }, 3500);
+                } catch (err) {
+                    copyLabel.textContent = "Gagal menyalin";
+                }
+                document.body.removeChild(tempTextarea);
+            });
+        });
+    </script>
+</body>
+</html>
